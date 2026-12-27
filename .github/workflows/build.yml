@@ -9,8 +9,8 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.9'}
-      - run: unzip Launcher.zip && cd Launcher && gradle assembleDebug
+      - run: unzip Launcher*.zip && cd Launcher && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: launcher-apk
+          name: aero launcher
           path: Launcher/app/build/outputs/apk/debug/app-debug.apk
